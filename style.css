@@ -1,0 +1,177 @@
+/* КОРНЕВЫЕ ПЕРЕМЕННЫЕ: здесь задана палитра сайта. Если изменить цвет тут, он поменяется везде */
+:root {
+    --bg-color: #fcf8f2; /* Цвет фона всей страницы */
+    --text-color: #4a4a4a; /* Основной цвет текста */
+    --primary-color: #b5c99a; /* Главный (зеленый) цвет кнопок */
+    --primary-hover: #97a97c; /* Цвет при наведении */
+    --secondary-color: #e5989b; /* Второстепенный (розовый) цвет */
+    --secondary-hover: #b5838d;
+    --white: #ffffff;
+    --border-radius: 25px; /* Переменная для круглых углов у кнопок */
+}
+
+/* Сброс стандартных отступов браузера для всех элементов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* СТИЛИ ДЛЯ ВСЕГО ТЕЛА ДОКУМЕНТА */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Приятный шрифт без засечек */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6; /* Межстрочный интервал для читаемости */
+    display: flex; /* Делаем body флекс-контейнером, чтобы прижать подвал к низу */
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ОГРАНИЧИТЕЛЬ ШИРИНЫ (Контейнер) */
+.container {
+    width: 90%;
+    max-width: 800px; /* Сайт не будет растягиваться на огромных экранах */
+    margin: 0 auto; /* Центрирование по горизонтали */
+}
+
+/* === ШАПКА === */
+.header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Легкая тень для объема */
+    padding: 20px 0;
+}
+
+/* Использование современной блочной Flexbox верстки для шапки */
+.header-content {
+    display: flex;
+    justify-content: space-between; /* Раскидываем логотип и меню по краям */
+    align-items: center; /* Центрируем по вертикали */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-hover);
+}
+
+.navigation ul {
+    list-style: none; /* Убираем точки у списка */
+    display: flex; /* Выстраиваем ссылки в ряд */
+    gap: 20px; /* Расстояние между ссылками */
+}
+
+.navigation a {
+    text-decoration: none; /* Убираем подчеркивание у ссылок */
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s; /* Плавное изменение цвета при наведении */
+}
+
+.navigation a:hover, .navigation a.active {
+    color: var(--secondary-color); /* Выделение активной страницы */
+}
+
+/* === ОСНОВНОЙ КОНТЕНТ === */
+main {
+    flex-grow: 1; /* Заставляет main занимать все свободное место, прижимая футер вниз */
+    padding: 40px 0;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--primary-hover);
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* === КНОПКИ (Удовлетворяет требованию "круглые кнопки") === */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius); /* Делаем кнопку скругленной */
+    cursor: pointer; /* Курсор в виде "руки" */
+    transition: background-color 0.3s, transform 0.1s; /* Плавная анимация наведения и клика */
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+/* Эффект увеличения при наведении мыши */
+.btn:hover {
+    transform: scale(1.02);
+}
+
+/* Разные цвета для разных типов кнопок */
+.primary-btn, .submit-btn {
+    background-color: var(--primary-color);
+}
+.primary-btn:hover, .submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+.secondary-btn {
+    background-color: var(--secondary-color);
+}
+.secondary-btn:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* === КАРТОЧКИ (Секции с контентом) === */
+.test-section, .about-section, .result-section {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    margin-top: 20px;
+}
+
+/* Класс-помощник: скрывает элементы. JS будет добавлять/убирать этот класс */
+.hidden {
+    display: none;
+}
+
+/* Оформление вопросов теста */
+.question-block {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #eee; /* Линия-разделитель между вопросами */
+}
+
+.question-block label {
+    cursor: pointer;
+    display: block;
+    margin-bottom: 8px;
+    padding: 5px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+/* Подсветка варианта ответа при наведении */
+.question-block label:hover {
+    background-color: #f0f0f0;
+}
+
+.timer-box {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-align: right; /* Таймер прижат вправо */
+}
+
+/* === ПОДВАЛ === */
+.footer {
+    background-color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 14px;
+    color: #888;
+}
